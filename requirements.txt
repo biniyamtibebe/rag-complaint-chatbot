@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+seaborn
+sentence-transformers
+chromadb
+langchain
+langchain-text-splitters
+transformers
+torch      # For LLM inference
+streamlit  # For UI (or gradio==3.50.2 if preferred)
+pytest     # For tests
