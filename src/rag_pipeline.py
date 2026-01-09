@@ -11,7 +11,7 @@ def load_prebuilt_vector_store(parquet_path=r'C:\Users\hp\Downloads\complaint_em
     """
     import pandas as pd
     df = pd.read_parquet(parquet_path)
-    client = chromadb.PersistentClient(path='vector_store/')
+    client = chromadb.PersistentClient(path=r'C:\Users\hp\Desktop\complaint-chatbot\rag-complaint-chatbot\vector_store/')
     collection = client.get_or_create_collection(name='full_complaints')
     collection.add(
         embeddings=df['embeddings'].tolist(),
