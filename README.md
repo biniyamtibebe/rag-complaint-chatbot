@@ -24,22 +24,22 @@ The tool uses **Retrieval-Augmented Generation (RAG)** to enable natural-languag
   
 ----
 ## Project Structure
-'''rag-complaint-chatbot/
-    ├── data/
-    │   ├── raw/                    # Original CFPB complaints.csv (not committed)
-    │   └── processed/
-    │       └── filtered_complaints.csv   # Cleaned & filtered dataset (Task 1 output)
-    ├── vector_store/
-    │   └── chroma_sample_index/    # Persisted ChromaDB index from Task 2 (sample data)
-    ├── notebooks/
-    │   ├── task1_eda_preprocessing.ipynb (or .py)
-    │   └── task2_chunking_embedding_indexing.py
-    ├── src/                        # Future: modular code for RAG pipeline
-    ├── app.py                      # Future: UI entrypoint
-    ├── requirements.txt
-    ├── README.md                   # This file
-    └── .gitignore
-'''
+         rag-complaint-chatbot/
+         ├── data/
+         │   ├── raw/                    # Original CFPB complaints.csv (not committed)
+         │   └── processed/
+         │       └── filtered_complaints.csv   # Cleaned & filtered dataset (Task 1 output)
+         ├── vector_store/
+         │   └── chroma_sample_index/    # Persisted ChromaDB index from Task 2 (sample data)
+         ├── notebooks/
+         │   ├── task1_eda_preprocessing.ipynb (or .py)
+         │   └── task2_chunking_embedding_indexing.py
+         ├── src/                        # Future: modular code for RAG pipeline
+         ├── app.py                      # Future: UI entrypoint
+         ├── requirements.txt
+         ├── README.md                   # This file
+         └── .gitignore
+
 ----
 
 
