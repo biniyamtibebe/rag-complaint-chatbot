@@ -18,7 +18,7 @@ def embed_chunks(chunks):
     model = SentenceTransformer('all-MiniLM-L6-v2')
     return model.encode(chunks)
 
-def build_vector_store(embeddings, chunks, metadata, path='vector_store/'):
+def build_vector_store(embeddings, chunks, metadata, path=r'c:\Users\hp\Desktop\complaint-chatbot\rag-complaint-chatbot\vector_store/'):
     """
     Workflow: Create ChromaDB collection.
     Learning: Metadata allows filtering during retrieval.

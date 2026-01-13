@@ -1,109 +1,123 @@
-# Intelligent Complaint Analysis for Financial Services  
-**RAG-Powered Chatbot to Turn Customer Feedback into Actionable Insights**
+# Intelligent Complaint Analysis Chatbot  
+**RAG-Powered Tool for Turning CFPB Customer Complaints into Actionable Insights**
 
-This repository contains the work completed for an internal AI tool at **CrediTrust Financial**, designed to help Product Managers, Customer Support, Compliance, and Executive teams quickly understand customer pain points from complaint narratives across four key products:
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.29+-FF4B4B)](https://streamlit.io/)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Store-9cf)](https://www.trychroma.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-----
-- Credit Cards  
-- Personal Loans  
-- Savings Accounts  
-- Money Transfers  
+## 📖 Project Overview
 
-The tool uses **Retrieval-Augmented Generation (RAG)** to enable natural-language querying of thousands of real customer complaints (sourced from the CFPB Consumer Complaint Database).
+This project builds an **internal AI-powered chatbot** for **CrediTrust Financial** (a fictional fast-growing digital finance company) that helps Product Managers, Support, and Compliance teams quickly understand customer pain points from thousands of monthly complaints.
 
-----
-## Project Status (as of Interim Submission – 04 Jan 2026)
+It uses **Retrieval-Augmented Generation (RAG)** to:
+- Retrieve relevant customer complaint excerpts using semantic search
+- Generate concise, evidence-based answers using a local LLM
+- Enable natural language questions like  
+  _"Why are people unhappy with credit cards?"_  
+  _"What are the top issues in personal loans in the last 6 months?"_
 
-**Completed Tasks:**
-- Task 1: Exploratory Data Analysis and Data Preprocessing  
-- Task 2: Text Chunking, Embedding, and Vector Store Indexing (on stratified sample)
+**Core technologies**:
+- Vector database: **ChromaDB** (1.37M+ pre-computed chunks)
+- Embeddings: `all-MiniLM-L6-v2` (sentence-transformers)
+- LLM generation: Mistral-7B (or any compatible model via HuggingFace)
+- Interface: **Streamlit**
 
-**In Progress / Upcoming:**
-- Task 3: Full RAG Pipeline with LLM integration (using pre-built embeddings on full dataset)
-- Task 4: Gradio/Streamlit Chatbot UI
-  
-----
-## Project Structure
-'''rag-complaint-chatbot/
-    ├── data/
-    │   ├── raw/                    # Original CFPB complaints.csv (not committed)
-    │   └── processed/
-    │       └── filtered_complaints.csv   # Cleaned & filtered dataset (Task 1 output)
-    ├── vector_store/
-    │   └── chroma_sample_index/    # Persisted ChromaDB index from Task 2 (sample data)
-    ├── notebooks/
-    │   ├── task1_eda_preprocessing.ipynb (or .py)
-    │   └── task2_chunking_embedding_indexing.py
-    ├── src/                        # Future: modular code for RAG pipeline
-    ├── app.py                      # Future: UI entrypoint
-    ├── requirements.txt
-    ├── README.md                   # This file
-    └── .gitignore
-'''
-----
+## 🎯 Business Value & KPIs
+
+- Reduce time to identify major complaint trends: **days → minutes**
+- Empower non-technical teams (Support, Compliance, Product) to get insights without analysts
+- Move from reactive firefighting → **proactive issue identification & fixing**
+
+## 📂 Project Structure
+rag-complaint-chatbot/
+├── data/
+│   ├── raw/                     # Original CFPB data (not included)
+│   └── processed/               # Cleaned & filtered data
+├── vector_store/                # Persisted ChromaDB index (~1.37M chunks)
+├── src/
+│   ├── preprocessing.py
+│   ├── chunking_embedding.py    # Sample embedding pipeline
+│   └── rag_pipeline.py          # Retrieval + generation logic
+├── notebooks/                   # EDA, sampling, evaluation
+├── app.py                       # Streamlit chatbot UI
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+_______
+
+## ⚡ Quick Start
+
+### 1. Prerequisites
+
+- Python 3.10+
+- At least **8–12 GB RAM** (for loading ~1.37M embeddings + LLM inference)
+- GPU highly recommended for faster LLM generation
+
+_____
+
+### 2. Installation
+
+```bash
+# Clone repository
+git clone https://github.com/yourusername/rag-complaint-chatbot.git
+cd rag-complaint-chatbot
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate    # Linux/Mac
+venv\Scripts\activate       # Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+3. Important Files You Need
+
+complaint_embeddings.parquet (~1–2 GB)
+Place in: C:\Users\hp\Downloads\ or update path in rag_pipeline.py
+
+4. Run the Chatbot
+Bash# First run: will load & index the full 1.37M chunks (may take 10–60 min once)
+# Subsequent runs: very fast (index already persisted)
+
+streamlit run app.py
+Open browser → http://localhost:8501
 
 
-## Task 1: Exploratory Data Analysis and Preprocessing
+🔧 Main Components
 
-### Objective
-Understand the raw CFPB dataset, filter to relevant products, clean narratives, and prepare high-quality text for embedding.
+|File                        |Purpose
+|src/rag_pipeline.py,        |"Loads vector DB, query embedding, retrieval, LLM generation"
+|app.py,Streamlit            |chat interface with sources display
+|notebooks/,                 |"EDA, sampling, chunking experiments, evaluation"
+|vector_store/,ChromaDB      |persisted index (created on first run)
 
-### Key Steps Performed
-- Loaded the full CFPB Consumer Complaint Database (~4M+ rows).
-- Analyzed product distribution, narrative presence, and word count distribution.
-- Filtered to only four target product categories (Credit Cards, Personal Loans, Savings Accounts, Money Transfers).
-- Removed complaints without narratives and very short narratives (<10 words).
-- Cleaned narratives:
-  - Lowercased text
-  - Removed special characters and extra whitespace
-  - Stripped common boilerplate phrases
-- Added standardized `product_category` column aligned with CrediTrust products.
 
-### Output
-- `data/processed/filtered_complaints.csv`: Cleaned dataset ready for chunking and embedding.
-- EDA visualizations and summary insights included in notebook.
+🛠️ Tech Stack
 
-## Task 2: Text Chunking, Embedding, and Vector Store Indexing
+Vector DB: ChromaDB
+Embeddings: sentence-transformers/all-MiniLM-L6-v2 (384 dim)
+LLM: Mistral-7B-Instruct-v0.2 (or any via transformers pipeline)
+UI: Streamlit
+Data: CFPB Consumer Complaint Database (~1.37M chunks)
 
-### Objective
-Convert long complaint narratives into searchable chunks and build a semantic search index on a representative sample.
 
-### Sampling Strategy
-- Created a **stratified sample of 12,000 complaints** from the filtered dataset.
-- Stratification by `product_category` ensures proportional representation of all four products.
-- This size balances diversity, computational feasibility, and realistic testing during development.
 
-### Chunking Strategy
-- Used `langchain.text_splitters.RecursiveCharacterTextSplitter.`
-- Parameters:
-  - `chunk_size = 500` characters (~100–120 words)
-  - `chunk_overlap = 50` characters
-- Rationale: Small chunks improve retrieval precision while overlap preserves context across boundaries. Size fits well within the effective context window of the embedding model.
+📊 Evaluation & Next Steps
 
-### Embedding Model
-- **sentence-transformers/all-MiniLM-L6-v2**
-- Reasons for selection:
-  - Produces compact 384-dimensional vectors
-  - Excellent performance on semantic similarity tasks (top-ranked on MTEB)
-  - Fast inference on CPU, low memory footprint (~80MB)
-  - Matches the model used in the pre-built full-dataset embeddings (ensures consistency later)
+Qualitative evaluation done in notebooks (relevance, faithfulness, usefulness)
+Possible improvements:
+Add metadata filtering (product, date range, issue category)
+Hybrid search (keyword + semantic)
+Better prompt engineering & few-shot examples
+Quantized/faster LLM models (GGUF, llama.cpp)
+Authentication & role-based access
 
-### Vector Store
-- **ChromaDB** with persistent storage
-- Collection: `complaint_chunks_sample`
-- Distance metric: Cosine similarity
-- Rich metadata stored per chunk:
-  - `complaint_id`, `product_category`, `product`, `date_received`
-  - `chunk_index`, `total_chunks`, `source_narrative_length`
 
-### Output
-- Persisted vector database at `vector_store/chroma_sample_index/`
-- Contains ~35,000–50,000 chunks (depending on average narrative length)
-- Fully queryable for testing retrieval performance
 
-### Test Query Example
-```python
-collection.query(
-    query_texts=["unfair late fees on credit card"],
-    n_results=5
-)
+🙏 Acknowledgments
+
+Consumer Financial Protection Bureau (CFPB) for open complaint data
+Sentence Transformers & Hugging Face teams
+ChromaDB community for excellent vector database
